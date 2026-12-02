@@ -42,7 +42,7 @@
   };
 
   # The WARP egress IPv6 gets abusively flagged by Google ("suspicious
-  # traffic") and mixed into sessions that otherwise use the COMSS relays,
+  # traffic") and mixed into sessions that otherwise use the MagicDNS gateway,
   # so all IPv6 egress stays disabled. It cannot be disabled through
   # boot.kernel.sysctl globally: awg-quick would fail adding the IPv6
   # address from the tunnel config and the tunnel would not come up.

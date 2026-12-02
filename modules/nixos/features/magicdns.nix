@@ -53,6 +53,8 @@
     "oaiusercontent.com"
     # Perplexity.
     "perplexity.ai"
+    # OpenRouter.
+    "openrouter.ai"
     # DeepSeek.
     "deepseek.com"
     # Duck.ai by DuckDuckGo (duckduckgo.com itself is not intercepted).
