@@ -17,7 +17,7 @@ OpenClaw, AmneziaWG, and gaming tools.
 - Steam, GameMode, Gamescope, MangoHud
 - agenix, AmneziaWG
 - wakatime, Codestats, Gemini API keys
-- nvim, opencode
+- nvim, opencode (server autostarts for the Android app)
 - OpenClaw (Telegram gateway)
 - Garnix cache, alejandra
 
