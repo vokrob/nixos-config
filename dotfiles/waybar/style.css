@@ -77,9 +77,6 @@ button:hover {
 #custom-launcher {
   margin-right: 12px;
   color: @blue;
-}
-
-#custom-launcher label {
   font-size: 20px;
 }
 
