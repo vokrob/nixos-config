@@ -3,6 +3,15 @@ final: prev: {
     patches = (old.patches or []) ++ [../patches/swaync-remove-close-button.patch];
   });
 
+  pnpm_11 = (prev.callPackage "${prev.path}/pkgs/development/tools/pnpm" {}).pnpm_11;
+
+  tantivy-go = prev.tantivy-go.overrideAttrs (old: {
+    nativeBuildInputs = old.nativeBuildInputs ++ [prev.llvmPackages.llvm];
+    postInstall = ''
+      llvm-objcopy --remove-section=.llvmbc --remove-section=.llvmcmd $out/lib/libtantivy_go.a
+    '';
+  });
+
   vimPlugins =
     prev.vimPlugins
     // {
