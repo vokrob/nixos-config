@@ -7,13 +7,13 @@
   # platforms listed on magicdns.ru, which work from the RU-geolocated WARP
   # egress. Only these domains use it; everything else keeps the public
   # resolvers from networking.nix.
-  # The service publishes its gateways as api.bezshansov.ru, which resolves to
-  # the primary and backup addresses below. resolved cannot speak DoH, so pin
-  # those addresses and use api.bezshansov.ru as the TLS server name for DoT;
-  # its certificate is valid on both nodes.
+  # The service publishes DoH at https://dns.magicdns.ru/dns-query, but
+  # resolved cannot speak DoH, so pin the published gateway addresses and use
+  # dns.magicdns.ru as the TLS server name for DoT; its certificate is valid
+  # on both nodes.
   magicDns = [
-    "77.90.47.223#api.bezshansov.ru"
-    "77.90.47.224#api.bezshansov.ru"
+    "217.144.190.216#dns.magicdns.ru"
+    "109.120.187.249#dns.magicdns.ru"
   ];
 
   # ~ routing domains also cover subdomains, so ~anthropic.com handles
