@@ -1,4 +1,9 @@
-{pkgs, ...}: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
   programs.opencode = {
     enable = true;
 
@@ -11,5 +16,17 @@
       small_model = "google/gemini-3.5-flash-lite";
       default_agent = "plan";
     };
+  };
+
+  # Keep the shared OpenCode server (and its remote tunnel) running from boot,
+  # so the Android app can connect without starting a local client first.
+  systemd.user.services.opencode-service = {
+    Unit.Description = "OpenCode background server";
+    Service = {
+      ExecStart = "${lib.getExe config.programs.opencode.package} serve --service";
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+    Install.WantedBy = ["default.target"];
   };
 }

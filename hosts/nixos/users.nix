@@ -4,6 +4,9 @@
     description = "Danil";
     extraGroups = ["networkmanager" "wheel" "kvm"];
     shell = pkgs.zsh;
+    # Keep the user systemd manager (and opencode-service) running without a
+    # graphical login, so the phone can reach the server after reboot/logout.
+    linger = true;
   };
 
   programs.zsh.enable = true;
