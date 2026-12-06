@@ -8,7 +8,7 @@
   boot.loader.systemd-boot.configurationLimit = 10;
 
   boot.kernelParams = ["nowatchdog"];
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages;
 
   powerManagement = {
     enable = true;
