@@ -32,4 +32,10 @@
   home-manager.users.vokrob = import ../../modules/home;
   home-manager.sharedModules = [nix-openclaw.homeManagerModules.openclaw];
   home-manager.extraSpecialArgs = {inherit openclaw-workspace;};
+
+  # Home Manager's dconf activation runs inside a temporary D-Bus session.
+  # Without this, GIO starts gvfsd-fuse at ~/.gvfs and it crashes when that
+  # session ends, leaving a stale FUSE mount that makes Thunar fail to open
+  # the home directory.
+  systemd.services.home-manager-vokrob.environment.GIO_USE_VFS = "local";
 }
