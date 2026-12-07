@@ -24,6 +24,7 @@
     anytype
     socat
     jq
+    glab
     wf-recorder
     imv
     mpv
