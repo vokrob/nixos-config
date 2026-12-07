@@ -25,6 +25,7 @@
     socat
     jq
     glab
+    rclone
     wf-recorder
     imv
     mpv

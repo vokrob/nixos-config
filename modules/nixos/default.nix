@@ -7,5 +7,6 @@
     ./features/vpn.nix
     ./features/geo-split.nix
     ./features/magicdns.nix
+    ./features/gdrive.nix
   ];
 }

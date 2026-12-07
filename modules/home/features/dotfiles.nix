@@ -228,6 +228,9 @@ in {
           <value type="string" value="file:///"/>
           <value type="string" value="network:///"/>
         </property>
+        <property name="hidden-devices" type="array">
+          <value type="string" value="google-drive"/>
+        </property>
       </channel>
     '';
   };

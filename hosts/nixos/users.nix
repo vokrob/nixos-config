@@ -42,6 +42,24 @@
       group = "users";
       mode = "0400";
     };
+    "rclone-gdrive-client-id" = {
+      file = ../../secrets/rclone-gdrive-client-id.age;
+      owner = "vokrob";
+      group = "users";
+      mode = "0400";
+    };
+    "rclone-gdrive-client-secret" = {
+      file = ../../secrets/rclone-gdrive-client-secret.age;
+      owner = "vokrob";
+      group = "users";
+      mode = "0400";
+    };
+    "rclone-gdrive-token" = {
+      file = ../../secrets/rclone-gdrive-token.age;
+      owner = "vokrob";
+      group = "users";
+      mode = "0400";
+    };
   };
 
   age.identityPaths = ["/home/vokrob/.config/agenix/age-key.txt"];
