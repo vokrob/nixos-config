@@ -27,15 +27,12 @@ in {
       "network-online.target"
       "amneziawg.service"
     ];
-    wants = [
-      "network-online.target"
-      "amneziawg.service"
-    ];
+    wants = ["network-online.target"];
+    requires = ["amneziawg.service"];
     partOf = ["amneziawg.service"];
-    wantedBy = [
-      "multi-user.target"
-      "amneziawg.service"
-    ];
+    # Not part of multi-user.target: a remote mount must not delay the boot.
+    # It is pulled in by the tunnel and starts only once that one is healthy.
+    wantedBy = ["amneziawg.service"];
 
     unitConfig.AssertPathExists = [
       "/run/agenix/rclone-gdrive-client-id"

@@ -16,7 +16,7 @@ OpenClaw, AmneziaWG, and gaming tools.
 - zsh + powerlevel10k, zoxide, fzf
 - Steam, GameMode, Gamescope, MangoHud
 - agenix, AmneziaWG
-- rclone (Google Drive mount at `~/google-drive`)
+- rclone (Google Drive mount)
 - wakatime, Codestats, Gemini API keys
 - nvim, opencode (server autostarts for the Android app)
 - OpenClaw (Telegram gateway)
@@ -40,8 +40,8 @@ Before the first rebuild:
 - the three `rclone-gdrive-*` entries need real Google Drive credentials: create an OAuth client in
   Google Cloud Console with the Drive API enabled, obtain a token with
   `nix shell nixpkgs#rclone -c rclone authorize drive <client-id> <client-secret>`, then store the ID,
-  secret and token JSON with `agenix -e`. The `rclone-gdrive` unit asserts these files exist, and it
-  starts/stops together with `amneziawg.service`;
+  secret and token JSON with `agenix -e`. The `rclone-gdrive` unit asserts these files exist, mounts
+  Drive at `~/google-drive`, and starts/stops together with `amneziawg.service`;
 - create `~/.config/openclaw/{AGENTS,SOUL,TOOLS,IDENTITY,USER}.md`, then run `nix flake update openclaw-workspace --flake ~/nixos-config`;
 - fix the settings that are hardcoded without the user name: `Asia/Barnaul` in `hosts/nixos/default.nix` and `dotfiles/waybar/config.jsonc`, `ru_RU.UTF-8` in `modules/nixos/base.nix`, your Telegram ID in both `allowFrom` blocks in `modules/home/features/openclaw.nix`.
 
