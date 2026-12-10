@@ -1,6 +1,7 @@
 {
   nix-openclaw,
   openclaw-workspace,
+  opencode,
   ...
 }: {
   imports = [
@@ -31,7 +32,7 @@
 
   home-manager.users.vokrob = import ../../modules/home;
   home-manager.sharedModules = [nix-openclaw.homeManagerModules.openclaw];
-  home-manager.extraSpecialArgs = {inherit openclaw-workspace;};
+  home-manager.extraSpecialArgs = {inherit openclaw-workspace opencode;};
 
   # Home Manager's dconf activation runs inside a temporary D-Bus session.
   # Without this, GIO starts gvfsd-fuse at ~/.gvfs and it crashes when that

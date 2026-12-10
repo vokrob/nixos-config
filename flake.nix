@@ -12,6 +12,7 @@
       url = "path:/home/vokrob/.config/openclaw";
       flake = false;
     };
+    opencode.url = "github:anomalyco/opencode/v2.5.1";
   };
 
   outputs = {
@@ -21,12 +22,13 @@
     agenix,
     nix-openclaw,
     openclaw-workspace,
+    opencode,
     ...
   } @ inputs: {
     formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
 
     nixosConfigurations.vokrob = nixpkgs.lib.nixosSystem {
-      specialArgs = {inherit nix-openclaw openclaw-workspace;};
+      specialArgs = {inherit nix-openclaw openclaw-workspace opencode;};
       system = "x86_64-linux";
       modules = [
         home-manager.nixosModules.home-manager
