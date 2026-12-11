@@ -9,6 +9,7 @@
       proc_sorting = "cpu lazy";
       proc_reversed = false;
       proc_gradient = true;
+      save_config_on_exit = false;
     };
     themes."catppuccin-mocha" = ''
       theme[main_bg]="#1e1e2e"
