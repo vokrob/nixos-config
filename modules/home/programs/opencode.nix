@@ -52,13 +52,26 @@ in {
     inherit package;
 
     # wakatime-cli must be on PATH so opencode-wakatime uses the nix package
-    # instead of downloading its own binary into ~/.wakatime/
-    extraPackages = [pkgs.wakatime-cli];
+    # instead of downloading its own binary into ~/.wakatime/.
+    # alejandra is used by the custom formatter below.
+    extraPackages = [pkgs.wakatime-cli pkgs.alejandra];
 
     settings = {
-      plugin = ["opencode-wakatime"];
-      small_model = "google/gemini-3.5-flash-lite";
-      default_agent = "plan";
+      plugins = ["opencode-wakatime"];
+
+      # small_model was V1 syntax; in V2 it maps only to the title agent.
+      agents = {
+        title.model = "google/gemini-3.5-flash-lite";
+      };
+
+      formatter = {
+        alejandra = {
+          command = ["alejandra" "$FILE"];
+          extensions = [".nix"];
+        };
+      };
+
+      watcher.ignore = ["result" "result-*" ".direnv/**"];
     };
   };
 
