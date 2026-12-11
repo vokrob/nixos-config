@@ -5,6 +5,7 @@
 
   home.sessionVariables = {
     POWERLEVEL9K_MODE = "nerdfont-complete";
+    OPENCLAW_NIX_MODE = "1";
   };
 
   xdg.userDirs = {

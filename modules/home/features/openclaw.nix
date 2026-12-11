@@ -1,4 +1,10 @@
-{openclaw-workspace, ...}: {
+{
+  config,
+  lib,
+  pkgs,
+  openclaw-workspace,
+  ...
+}: {
   programs.openclaw = {
     enable = true;
     workspace.bootstrapFiles = {
@@ -11,21 +17,29 @@
 
     environment = {
       GEMINI_API_KEY = "/run/agenix/gemini-api-key";
-      OPENCLAW_GATEWAY_TOKEN = "/run/agenix/openclaw-gateway-token";
     };
 
     config = {
+      # Declare gateway auth in the config itself, not only through the
+      # service environment, so CLI tools and manual gateway starts see it.
+      secrets.providers.agenix = {
+        source = "file";
+        path = "/run/agenix/openclaw-gateway-token";
+        mode = "singleValue";
+      };
       gateway = {
         mode = "local";
-      };
-      tools = {
-        elevated = {
-          enabled = true;
-          allowFrom = {
-            telegram = [5748618304];
+        auth = {
+          mode = "token";
+          token = {
+            source = "file";
+            provider = "agenix";
+            id = "value";
           };
         };
       };
+      browser.extensionRelay.allowLegacyAuth = false;
+      tools.elevated.enabled = false;
       channels.telegram = {
         tokenFile = "/run/agenix/openclaw-telegram-token";
         allowFrom = [5748618304];
@@ -45,15 +59,17 @@
             id = "gemini-flash-lite-latest";
             api = "google-generative-ai";
             contextWindow = 1048576;
+            input = ["text" "image"];
           }
         ];
       };
-      memory.backend = "qmd";
-
       agents.defaults = {
-        model.primary = "google/gemini-flash-lite-latest";
+        # A tool-enabled host agent should not run on the lite tier.
+        model = {
+          primary = "google/gemini-3.5-flash";
+          fallbacks = ["google/gemini-3.1-flash-lite"];
+        };
         thinkingDefault = "low";
-        compaction.reserveTokensFloor = 20000;
       };
     };
 
@@ -64,5 +80,22 @@
     };
   };
 
-  systemd.user.services.openclaw-gateway.Install.WantedBy = ["default.target"];
+  systemd.user.services.openclaw-gateway = {
+    Install.WantedBy = ["default.target"];
+    Service = {
+      # Required by OpenClaw 2026.12.8 for its agent exec isolation.
+      Delegate = "yes";
+      DelegateSubgroup = "gateway";
+      RestartSec = lib.mkForce "5s";
+      # Keep gateway logs private; the default log path is under /tmp.
+      UMask = "0077";
+      ExecStartPre = "${pkgs.coreutils}/bin/install -d -m 700 /tmp/openclaw";
+    };
+  };
+
+  # The state dir contains sessions, memory, credentials and logs; keep it
+  # private even though the gateway creates it with the default umask.
+  home.activation.openclawStateDirPermissions = lib.hm.dag.entryAfter ["openclawDirs"] ''
+    run --quiet ${pkgs.coreutils}/bin/chmod 700 ${lib.escapeShellArg config.programs.openclaw.stateDir}
+  '';
 }
