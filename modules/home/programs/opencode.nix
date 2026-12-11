@@ -75,6 +75,21 @@ in {
     };
   };
 
+  # Global instructions for every OpenCode session. OpenCode discovers this
+  # file automatically from the config directory.
+  xdg.configFile."opencode/AGENTS.md".text = ''
+    # Global instructions
+
+    - Если пользователь пишет по-русски, отвечай по-русски.
+    - Делай минимальные точечные изменения и следуй стилю проекта.
+    - Не удаляй и не переписывай чужие изменения без необходимости.
+    - Не выполняй `git commit`, `git push` и не создавай PR без явной просьбы.
+    - Никогда не выводи и не коммить секреты: `.env`, `secrets/`, `*.age`, `service.json`, ключи и пароли.
+    - Не запускай `sudo`, `nixos-rebuild switch` и другие необратимые команды без явной просьбы. Для проверки используй `build` или `check`.
+    - Для Nix: форматируй файлы через `alejandra`, используй существующие модули и `lib`, избегай `with pkgs;`.
+    - Перед крупными изменениями составь короткий план и дождись подтверждения.
+  '';
+
   # Keep the shared OpenCode server (and its remote tunnel) running from boot,
   # so the Android app can connect without starting a local client first.
   systemd.user.services.opencode-service = {
