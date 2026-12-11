@@ -79,6 +79,14 @@
         };
       };
 
+      device = [
+        {
+          name = "logitech-g502-hero-gaming-mouse";
+          sensitivity = -0.4;
+          accel_profile = "adaptive";
+        }
+      ];
+
       env = [
         {
           _args = [
