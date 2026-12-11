@@ -51,8 +51,8 @@ sudo nixos-rebuild switch --flake ~/nixos-config#<you>
 passwd <you>
 ```
 
-`passwd` is needed right after the first rebuild, since the config sets no password and `greetd`
-authenticates through PAM.
+`passwd` is needed right after the first rebuild: the config sets no password, and `greetd` starts
+Hyprland directly without a greeter, so `sudo` would otherwise have no password to ask for.
 
 `hosts/nixos/hardware-configuration.nix` must stay tracked by git (it is imported by `hosts/nixos/default.nix`),
 but the shipped copy holds this machine's disk UUIDs, so regenerate it and do not commit it.
