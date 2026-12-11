@@ -43,7 +43,7 @@ Before the first rebuild:
   secret and token JSON with `agenix -e`. The `rclone-gdrive` unit asserts these files exist, mounts
   Drive at `~/google-drive`, and starts/stops together with `amneziawg.service`;
 - create `~/.config/openclaw/{AGENTS,SOUL,TOOLS,IDENTITY,USER}.md`, then run `nix flake update openclaw-workspace --flake ~/nixos-config`;
-- fix the settings that are hardcoded without the user name: `Asia/Barnaul` in `hosts/nixos/default.nix` and `dotfiles/waybar/config.jsonc`, `ru_RU.UTF-8` in `modules/nixos/base.nix`, your Telegram ID in both `allowFrom` blocks in `modules/home/features/openclaw.nix`.
+- fix the settings that are hardcoded without the user name: `Asia/Barnaul` in `hosts/nixos/default.nix` and `dotfiles/waybar/config.jsonc`, `ru_RU.UTF-8` in `modules/nixos/base.nix`, your Telegram ID in `channels.telegram.allowFrom` in `modules/home/features/openclaw.nix`.
 
 ```bash
 sudo nixos-rebuild switch --flake ~/nixos-config#<you>
