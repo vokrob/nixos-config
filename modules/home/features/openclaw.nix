@@ -64,10 +64,9 @@
         ];
       };
       agents.defaults = {
-        # A tool-enabled host agent should not run on the lite tier.
         model = {
-          primary = "google/gemini-3.5-flash";
-          fallbacks = ["google/gemini-3.1-flash-lite"];
+          primary = "google/gemini-flash-latest";
+          fallbacks = ["google/gemini-flash-lite-latest"];
         };
         thinkingDefault = "low";
       };
