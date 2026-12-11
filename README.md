@@ -40,7 +40,8 @@ Before the first rebuild:
 - the three `rclone-gdrive-*` entries need real Google Drive credentials: create an OAuth client in
   Google Cloud Console with the Drive API enabled, obtain a token with
   `nix shell nixpkgs#rclone -c rclone authorize drive <client-id> <client-secret>`, then store the ID,
-  secret and token JSON with `agenix -e`. The `rclone-gdrive` unit asserts these files exist, mounts
+  secret and token JSON with `nix run github:ryantm/agenix -- -e` (one file per invocation, e.g.
+  `secrets/rclone-gdrive-token.age`). The `rclone-gdrive` unit asserts these files exist, mounts
   Drive at `~/google-drive`, and starts/stops together with `amneziawg.service`;
 - create `~/.config/openclaw/{AGENTS,SOUL,TOOLS,IDENTITY,USER}.md`, then run `nix flake update openclaw-workspace --flake ~/nixos-config`;
 - fix the settings that are hardcoded without the user name: `Asia/Barnaul` in `hosts/nixos/default.nix` and `dotfiles/waybar/config.jsonc`, `ru_RU.UTF-8` in `modules/nixos/base.nix`, your Telegram ID in `channels.telegram.allowFrom` in `modules/home/features/openclaw.nix`.
