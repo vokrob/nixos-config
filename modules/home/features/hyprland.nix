@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: {
   wayland.windowManager.hyprland = {
@@ -428,12 +429,26 @@
               hl.exec_cmd("systemctl --user start gvfs-daemon")
               hl.exec_cmd("swaybg -i ${config.home.homeDirectory}/Pictures/desktop.jpg")
               hl.exec_cmd("swaync")
-              hl.exec_cmd("waybar")
               hl.exec_cmd("xfconfd")
             end
           '')
         ];
       };
     };
+  };
+
+  # Run Waybar as a user service so it is restarted after a crash and
+  # survives Home Manager/Hyprland reloads.
+  systemd.user.services.waybar = {
+    Unit = {
+      Description = "Waybar";
+      PartOf = ["graphical-session.target"];
+      After = ["graphical-session.target"];
+    };
+    Service = {
+      ExecStart = "${pkgs.waybar}/bin/waybar";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = ["graphical-session.target"];
   };
 }
