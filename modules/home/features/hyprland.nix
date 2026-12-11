@@ -82,7 +82,7 @@
       device = [
         {
           name = "logitech-g502-hero-gaming-mouse";
-          sensitivity = -0.4;
+          sensitivity = -0.5;
           accel_profile = "adaptive";
         }
       ];
