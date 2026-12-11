@@ -1,4 +1,8 @@
 {pkgs, ...}: {
+  # The default keyring is intentionally passwordless: greetd starts Hyprland
+  # without PAM authentication, so a locked keyring would prompt background
+  # services on every boot. This is a manual keyring setting, not something
+  # Nix manages; keep it in mind if the keyring is ever recreated.
   services.gnome.gnome-keyring.enable = true;
   services.gvfs.enable = true;
 
