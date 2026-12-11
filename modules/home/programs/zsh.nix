@@ -5,8 +5,8 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     shellAliases = {
-      nix-switch = "nix flake update openclaw-workspace --flake ~/nixos-config && git -C ~/nixos-config add . && sudo nixos-rebuild switch --flake ~/nixos-config#vokrob";
-      nix-commit = "git -C ~/nixos-config add . && git -C ~/nixos-config commit -m";
+      nix-switch = "nix flake update openclaw-workspace --flake ~/nixos-config && git -C ~/nixos-config add -- . ':(exclude)hosts/nixos/hardware-configuration.nix' && sudo nixos-rebuild switch --flake ~/nixos-config#vokrob";
+      nix-commit = "git -C ~/nixos-config add -- . ':(exclude)hosts/nixos/hardware-configuration.nix' && git -C ~/nixos-config commit -m";
       nix-log = "git -C ~/nixos-config log --graph --oneline --decorate --all";
       v = "nvim";
     };

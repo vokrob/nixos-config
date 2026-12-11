@@ -33,16 +33,18 @@ nix shell nixpkgs#git -c git clone https://github.com/vokrob/nixos-config.git ~/
 nixos-generate-config --show-hardware-config > ~/nixos-config/hosts/nixos/hardware-configuration.nix
 ```
 
-Before the first rebuild:
+Before the first rebuild (run these from the repository root, `cd ~/nixos-config`):
 
 - replace `vokrob` with your own name everywhere it appears (`flake.nix`, `hosts/nixos/`, `modules/nixos/`, `modules/home/`, `.github/workflows/check.yml`) and in the `nix-switch` alias;
-- put your public key on line 2 of `secrets.nix`, delete `secrets/*.age` and re-encrypt the nine entries with `nix run github:ryantm/agenix -- -e secrets/<name>.age`;
+- put your public key in the `system` value on line 2 of `secrets.nix`, delete `secrets/*.age` and re-encrypt every entry listed in `secrets.nix` with
+  `nix run github:ryantm/agenix -- -e secrets/<name>.age -i ~/.config/agenix/age-key.txt`;
 - the three `rclone-gdrive-*` entries need real Google Drive credentials: create an OAuth client in
   Google Cloud Console with the Drive API enabled, obtain a token with
   `nix shell nixpkgs#rclone -c rclone authorize drive <client-id> <client-secret>`, then store the ID,
-  secret and token JSON with `nix run github:ryantm/agenix -- -e` (one file per invocation, e.g.
-  `secrets/rclone-gdrive-token.age`). The `rclone-gdrive` unit asserts these files exist, mounts
-  Drive at `~/google-drive`, and starts/stops together with `amneziawg.service`;
+  secret and token JSON with
+  `nix run github:ryantm/agenix -- -e secrets/<name>.age -i ~/.config/agenix/age-key.txt`
+  (one file per invocation, e.g. `secrets/rclone-gdrive-token.age`). The `rclone-gdrive` unit asserts
+  these files exist, mounts Drive at `~/google-drive`, and starts/stops together with `amneziawg.service`;
 - create `~/.config/openclaw/{AGENTS,SOUL,TOOLS,IDENTITY,USER}.md`, then run `nix flake update openclaw-workspace --flake ~/nixos-config`;
 - fix the settings that are hardcoded without the user name: `Asia/Barnaul` in `hosts/nixos/default.nix` and `dotfiles/waybar/config.jsonc`, `ru_RU.UTF-8` in `modules/nixos/base.nix`, your Telegram ID in `channels.telegram.allowFrom` in `modules/home/features/openclaw.nix`.
 
@@ -55,7 +57,9 @@ passwd <you>
 Hyprland directly without a greeter, so `sudo` would otherwise have no password to ask for.
 
 `hosts/nixos/hardware-configuration.nix` must stay tracked by git (it is imported by `hosts/nixos/default.nix`),
-but the shipped copy holds this machine's disk UUIDs, so regenerate it and do not commit it.
+but the shipped copy holds this machine's disk UUIDs: regenerate it locally and do not commit the result.
+The `nix-switch` and `nix-commit` aliases exclude this file from `git add`, so local regenerations are not
+staged by accident.
 
 The config does not install `git`, which the `nix-*` aliases call; add `programs.git.enable = true;` to
 `modules/nixos/base.nix` after the first rebuild.
@@ -66,12 +70,12 @@ created for you. Run `mkdir -p ~/Pictures ~/Downloads` and put an image at `~/Pi
 
 ## Usage
 
-| alias        | what it does                       |
-|--------------|------------------------------------|
-| `nix-switch` | update the workspace lock, stage changes, rebuild |
-| `nix-commit` | stage changes and commit           |
-| `nix-log`    | show the commit graph              |
-| `v`          | open nvim                          |
+| alias        | what it does                                        |
+|--------------|-----------------------------------------------------|
+| `nix-switch` | update the workspace lock, stage changes, rebuild   |
+| `nix-commit` | stage changes and commit with a message             |
+| `nix-log`    | show the commit graph                               |
+| `v`          | open nvim                                           |
 
 `rec-toggle {full,region,window,stop}` wraps wf-recorder (`Scroll_Lock` combos, `Pause` stops) and writes to
 `~/video-<timestamp>.mp4`; the `PRINT` combos take screenshots with grim into `~/screenshot-<timestamp>.png`.
