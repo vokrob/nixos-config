@@ -6,7 +6,7 @@
 }
 
 window#waybar {
-  background-color: rgba(26, 27, 38, 0.85);
+  background-color: rgba(30, 30, 46, 0.85);
 }
 
 #waybar {
@@ -21,7 +21,7 @@ button {
 
 button:hover {
   background: inherit;
-  box-shadow: inset 0 3px #ffffff;
+  box-shadow: inset 0 3px @text;
 }
 
 #workspaces {
@@ -51,7 +51,7 @@ button:hover {
   color: @base;
   font-weight: 700;
   min-width: 32px;
-  box-shadow: 0 0 12px rgba(122, 162, 247, 0.4);
+  box-shadow: 0 0 12px rgba(137, 180, 250, 0.4);
 }
 
 #workspaces button.urgent {
